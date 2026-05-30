@@ -1,0 +1,258 @@
+/* Import elegant serif fonts */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap');
+
+/* Reset and base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  background: #222;
+  color: #3a3a3a;
+  line-height: 1.6;
+}
+
+/* Each slide fills the viewport */
+.slide,
+header#title-block-header {
+  width: 100vw;
+  height: 100vh;
+  padding: 4rem 5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: #f7f5f0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Golden top accent line on every slide */
+.slide::before,
+header#title-block-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(90deg, #b8860b 0%, #daa520 50%, #b8860b 100%);
+}
+
+/* Title slide styling */
+header#title-block-header h1,
+.slide:first-child h1 {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  color: #2c2c2c;
+  letter-spacing: 2px;
+}
+
+header#title-block-header p,
+.slide:first-child p {
+  font-size: 1.6rem;
+  color: #5a4a3a;
+}
+
+/* Headings */
+h1 {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 2.8rem;
+  margin-bottom: 1.5rem;
+  color: #2c2c2c;
+  font-weight: 600;
+  letter-spacing: 1px;
+  border-bottom: 2px solid #daa520;
+  padding-bottom: 0.5rem;
+  display: inline-block;
+}
+
+h2 {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #3a3a3a;
+  font-weight: 600;
+  border-bottom: 1px solid #daa520;
+  padding-bottom: 0.3rem;
+  display: inline-block;
+}
+
+/* Body text */
+p {
+  font-size: 1.5rem;
+  max-width: 80ch;
+  color: #444;
+}
+
+/* Lists */
+ul, ol {
+  font-size: 1.5rem;
+  text-align: left;
+  max-width: 70ch;
+  margin: 1rem 0;
+}
+
+li {
+  margin: 0.6rem 0;
+  color: #444;
+}
+
+li::marker {
+  color: #b8860b;
+}
+
+/* Images inside slides */
+.slide img {
+  max-width: 70%;
+  max-height: 50vh;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(184, 134, 11, 0.25);
+  margin: 1rem 0;
+  border: 3px solid #daa520;
+}
+
+/* Figure caption */
+.slide figure {
+  margin: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.slide figcaption {
+  font-size: 1.1rem;
+  color: #8b7355;
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+/* Slide number indicator */
+.slide::after {
+  content: attr(data-slide-num);
+  position: absolute;
+  bottom: 1.5rem;
+  right: 2rem;
+  font-size: 0.9rem;
+  color: #b8860b;
+  font-family: 'Cinzel', serif;
+}
+
+/* =========================================================
+   PRINT / PDF
+   ========================================================= */
+@media print {
+  html, body {
+    background: none;
+    height: auto;
+  }
+
+  .slide,
+  header#title-block-header {
+    width: 100%;
+    height: 100vh;
+    page-break-after: always;
+    page-break-inside: avoid;
+    border: none;
+    box-shadow: none;
+    print-color-adjust: exact;
+  }
+
+  .slide:last-child,
+  header#title-block-header:last-child {
+    page-break-after: auto;
+  }
+
+  h1 {
+    font-size: 2.4rem;
+  }
+
+  p, ul, ol {
+    font-size: 1.3rem;
+  }
+
+  pre {
+    max-width: 100%;
+    font-size: 0.95rem;
+  }
+}
+
+/* =========================================================
+   FINAL SLIDE — Religious theme card
+   ========================================================= */
+.slide:last-child {
+  background: #f0ece4;
+}
+
+.slide:last-child::before {
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+  opacity: 0.85;
+}
+
+/* Main quote card */
+.slide:last-child p:first-of-type {
+  background: #fffbf5;
+  color: #3d1f1f;
+  padding: 2.5rem 3rem;
+  border-radius: 16px;
+  max-width: 75ch;
+  font-size: 1.8rem;
+  font-style: italic;
+  line-height: 1.7;
+  box-shadow: 0 20px 60px rgba(184, 134, 11, 0.2);
+  border-left: 6px solid #daa520;
+  text-align: center;
+  position: relative;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* Biblical reference styling */
+.slide:last-child p:last-child {
+  background: transparent;
+  color: #b8860b;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  border-left: none;
+  font-size: 1.3rem;
+  font-style: normal;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.9;
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+/* Decorative quotes */
+.slide:last-child p:first-of-type::before {
+  content: """;
+  font-size: 4rem;
+  color: #daa520;
+  position: absolute;
+  top: 0.5rem;
+  left: 1rem;
+  font-family: Georgia, serif;
+  line-height: 1;
+  opacity: 0.5;
+}
+
+.slide:last-child p:first-of-type::after {
+  content: """;
+  font-size: 4rem;
+  color: #daa520;
+  position: absolute;
+  bottom: -0.5rem;
+  right: 1rem;
+  font-family: Georgia, serif;
+  line-height: 1;
+  opacity: 0.5;
+}
